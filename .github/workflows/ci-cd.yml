@@ -69,7 +69,15 @@ jobs:
 
       - name: 上传覆盖率报告作为 Artifacts
         uses: actions/upload-artifact@v4
-        if: always()
+        if: (always()) && github.server_url == 'https://github.com'
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 30
+      # 产物按平台分流：官方 @v4 把非 github.com 的服务端判为 GHES 并直接报错，而 @v3 在 GitHub 已停用（Gitea 原生实现的是 v3 产物接口）
+      - name: 上传覆盖率报告作为 Artifacts (Gitea)
+        uses: actions/upload-artifact@v3
+        if: (always()) && github.server_url != 'https://github.com'
         with:
           name: coverage-report
           path: coverage/
@@ -100,7 +108,16 @@ jobs:
           NODE_ENV: production
 
       - name: 上传构建产物
+        if: github.server_url == 'https://github.com'
         uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: dist/
+          retention-days: 7
+      # 产物按平台分流：官方 @v4 把非 github.com 的服务端判为 GHES 并直接报错，而 @v3 在 GitHub 已停用（Gitea 原生实现的是 v3 产物接口）
+      - name: 上传构建产物 (Gitea)
+        if: github.server_url != 'https://github.com'
+        uses: actions/upload-artifact@v3
         with:
           name: frontend-dist
           path: dist/
