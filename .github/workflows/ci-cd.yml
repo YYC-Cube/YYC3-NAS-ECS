@@ -74,9 +74,9 @@ jobs:
           name: coverage-report
           path: coverage/
           retention-days: 30
-      # 产物按平台分流：官方 @v4 把非 github.com 的服务端判为 GHES 并直接报错，而 @v3 在 GitHub 已停用（Gitea 原生实现的是 v3 产物接口）
+      # 产物按平台分流：官方 @v4 把非 github.com 的服务端判为 GHES 并直接报错；不能用 @v3（GitHub 在任务启动前就拒绝引用 @v3 的工作流）
       - name: 上传覆盖率报告作为 Artifacts (Gitea)
-        uses: actions/upload-artifact@v3
+        uses: ChristopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7
         if: (always()) && github.server_url != 'https://github.com'
         with:
           name: coverage-report
@@ -114,10 +114,10 @@ jobs:
           name: frontend-dist
           path: dist/
           retention-days: 7
-      # 产物按平台分流：官方 @v4 把非 github.com 的服务端判为 GHES 并直接报错，而 @v3 在 GitHub 已停用（Gitea 原生实现的是 v3 产物接口）
+      # 产物按平台分流：官方 @v4 把非 github.com 的服务端判为 GHES 并直接报错；不能用 @v3（GitHub 在任务启动前就拒绝引用 @v3 的工作流）
       - name: 上传构建产物 (Gitea)
         if: github.server_url != 'https://github.com'
-        uses: actions/upload-artifact@v3
+        uses: ChristopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7
         with:
           name: frontend-dist
           path: dist/
