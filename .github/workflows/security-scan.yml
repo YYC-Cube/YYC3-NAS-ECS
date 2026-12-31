@@ -52,6 +52,7 @@ jobs:
 
   # ================== 代码安全扫描 ==================
   code-scan:
+    if: github.server_url == 'https://github.com'
     name: 代码安全扫描（CodeQL）
     runs-on: ubuntu-latest
     permissions:
@@ -80,6 +81,7 @@ jobs:
 
   # ================== 容器安全扫描 ==================
   container-scan:
+    if: github.server_url == 'https://github.com'
     name: 容器安全扫描
     runs-on: ubuntu-latest
     needs: dependency-scan
