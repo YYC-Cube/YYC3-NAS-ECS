@@ -12,6 +12,7 @@ on:
 jobs:
   # ================== 依赖漏洞扫描 ==================
   dependency-scan:
+    if: github.server_url == 'https://github.com'
     name: 依赖漏洞扫描
     runs-on: ubuntu-latest
 
@@ -106,7 +107,7 @@ jobs:
 
       - name: 上传 Trivy 结果
         uses: actions/upload-artifact@v4
-        if: always()
+        if: (always()) && github.server_url == 'https://github.com'
         with:
           name: trivy-results
           path: trivy-results.sarif
